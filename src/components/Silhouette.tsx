@@ -9,9 +9,8 @@ type SilhouetteProps = {
 };
 
 /**
- * BDA's recurring anonymous character.
- * A cinematic, backlit silhouette rather than a geometric stick figure.
- * Keep the face completely featureless so the viewer can identify with it.
+ * BDA recurring character — original vector artwork.
+ * No downloaded image or external asset is required.
  */
 export const Silhouette: React.FC<SilhouetteProps> = ({
   scale = 1,
@@ -20,8 +19,8 @@ export const Silhouette: React.FC<SilhouetteProps> = ({
   glow = false,
 }) => {
   const frame = useCurrentFrame();
-  const breathe = 1 + Math.sin(frame / 42) * 0.004;
-  const drift = Math.sin(frame / 58) * 3;
+  const breathe = 1 + Math.sin(frame / 44) * 0.003;
+  const drift = Math.sin(frame / 62) * 2;
 
   return (
     <div
@@ -36,27 +35,26 @@ export const Silhouette: React.FC<SilhouetteProps> = ({
         pointerEvents: 'none',
       }}
     >
-      {/* Atmospheric backlight and floor bounce */}
       <div
         style={{
           position: 'absolute',
-          inset: '-18% -45% -8%',
+          inset: '-18% -48% -8%',
           background:
-            'radial-gradient(ellipse 48% 42% at 50% 39%, rgba(225,230,236,.22), rgba(160,170,182,.09) 38%, transparent 73%), radial-gradient(ellipse 65% 12% at 50% 78%, rgba(238,241,244,.34), rgba(180,188,198,.10) 42%, transparent 76%)',
-          filter: 'blur(24px)',
-          opacity: glow ? 1 : 0.82,
+            'radial-gradient(ellipse 48% 40% at 50% 37%, rgba(226,232,240,.24), rgba(160,170,184,.10) 42%, transparent 74%), radial-gradient(ellipse 68% 13% at 50% 83%, rgba(238,242,247,.30), rgba(180,190,202,.08) 44%, transparent 78%)',
+          filter: 'blur(26px)',
+          opacity: glow ? 1 : 0.78,
         }}
       />
       <div
         style={{
           position: 'absolute',
-          left: '-50%',
-          right: '-50%',
-          top: '77%',
-          height: 3,
-          background: 'linear-gradient(90deg, transparent, rgba(238,242,247,.65), transparent)',
-          boxShadow: '0 0 28px 10px rgba(220,228,238,.12)',
-          opacity: glow ? 0.9 : 0.55,
+          left: '-48%',
+          right: '-48%',
+          top: '82%',
+          height: 2,
+          background: 'linear-gradient(90deg, transparent, rgba(238,242,247,.62), transparent)',
+          boxShadow: '0 0 30px 12px rgba(220,228,238,.13)',
+          opacity: glow ? 0.9 : 0.5,
         }}
       />
 
@@ -68,74 +66,106 @@ export const Silhouette: React.FC<SilhouetteProps> = ({
           position: 'relative',
           overflow: 'visible',
           filter: glow
-            ? 'drop-shadow(0 18px 34px rgba(0,0,0,.72)) drop-shadow(0 0 22px rgba(220,228,238,.12))'
-            : 'drop-shadow(0 18px 34px rgba(0,0,0,.8))',
+            ? 'drop-shadow(0 18px 34px rgba(0,0,0,.72)) drop-shadow(0 0 22px rgba(220,228,238,.14))'
+            : 'drop-shadow(0 18px 34px rgba(0,0,0,.82))',
         }}
       >
         <defs>
-          <linearGradient id="bda-figure-shade" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#050608" />
-            <stop offset=".48" stopColor="#090B0E" />
-            <stop offset="1" stopColor="#020304" />
+          <linearGradient id="bda-person-fill" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#020304" />
+            <stop offset=".48" stopColor="#090B0F" />
+            <stop offset="1" stopColor="#010203" />
           </linearGradient>
-          <linearGradient id="bda-edge-light" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#AAB3BF" stopOpacity=".34" />
-            <stop offset=".18" stopColor="#11151B" stopOpacity="0" />
-            <stop offset=".82" stopColor="#11151B" stopOpacity="0" />
-            <stop offset="1" stopColor="#AAB3BF" stopOpacity=".22" />
+          <linearGradient id="bda-person-rim" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#D5DCE6" stopOpacity=".42" />
+            <stop offset=".22" stopColor="#D5DCE6" stopOpacity="0" />
+            <stop offset=".78" stopColor="#D5DCE6" stopOpacity="0" />
+            <stop offset="1" stopColor="#D5DCE6" stopOpacity=".30" />
           </linearGradient>
         </defs>
 
-        {/* Head and neck */}
+        {/* Head: featureless, slightly turned profile-free shape */}
         <path
-          d="M185 104 C185 70 198 48 220 47 C244 47 257 70 257 105
-             C257 132 247 153 237 163 L237 190 L203 190 L203 162
-             C192 151 185 130 185 104Z"
-          fill="url(#bda-figure-shade)"
+          d="M185 111 C183 75 198 48 220 47 C243 47 258 75 255 111
+             C253 143 239 165 220 166 C201 165 187 143 185 111Z"
+          fill="url(#bda-person-fill)"
         />
 
-        {/* Torso, shoulders and arms in one continuous natural silhouette */}
+        {/* Neck */}
         <path
-          d="M190 178
-             C174 184 156 192 145 210
-             C134 229 128 263 123 295
-             L101 414
-             C98 431 106 444 118 447
-             C129 450 138 441 142 425
-             L169 321
-             L164 461
-             C162 489 159 516 155 552
-             L137 752
-             C135 773 146 785 163 785
-             C179 785 187 774 190 755
-             L218 576
-             L230 576
-             L258 755
-             C261 774 269 785 286 785
-             C303 785 313 773 310 752
-             L292 552
-             C288 516 285 489 283 461
-             L278 321
-             L305 425
-             C309 441 318 450 330 447
-             C342 444 349 431 346 414
-             L324 295
-             C318 263 312 229 301 210
-             C290 192 272 184 250 178
-             C239 174 231 171 220 171
-             C209 171 201 174 190 178Z"
-          fill="url(#bda-figure-shade)"
+          d="M199 151 L198 190 C205 201 235 201 242 190 L241 151Z"
+          fill="#05070A"
         />
 
-        {/* Subtle rim light; no facial or clothing details */}
+        {/* Left arm and hand */}
         <path
-          d="M185 103 C185 72 199 49 220 48
-             M145 211 C132 235 127 276 121 310
-             M301 211 C315 237 320 276 326 310"
+          d="M185 185 C167 190 151 202 142 222
+             C134 240 129 275 124 307
+             L105 414 C102 431 108 444 120 447
+             C132 450 140 440 144 424
+             L171 319 L181 250
+             C185 226 194 204 205 194Z"
+          fill="url(#bda-person-fill)"
+        />
+
+        {/* Right arm and hand */}
+        <path
+          d="M255 185 C273 190 289 202 298 222
+             C306 240 311 275 316 307
+             L335 414 C338 431 332 444 320 447
+             C308 450 300 440 296 424
+             L269 319 L259 250
+             C255 226 246 204 235 194Z"
+          fill="url(#bda-person-fill)"
+        />
+
+        {/* Torso: shoulders, chest, waist and hips */}
+        <path
+          d="M198 180
+             C184 183 169 190 158 201
+             C174 218 184 244 184 274
+             L177 441
+             C175 477 169 515 165 548
+             C181 561 199 568 220 568
+             C241 568 259 561 275 548
+             C271 515 265 477 263 441
+             L256 274
+             C256 244 266 218 282 201
+             C271 190 256 183 242 180
+             C234 176 228 174 220 174
+             C212 174 206 176 198 180Z"
+          fill="url(#bda-person-fill)"
+        />
+
+        {/* Legs, separated to give the stance a natural silhouette */}
+        <path
+          d="M165 535 C181 548 199 554 216 555
+             L210 690 L190 831
+             C188 850 178 861 162 861
+             C145 861 137 849 140 830
+             L153 684Z"
+          fill="url(#bda-person-fill)"
+        />
+        <path
+          d="M224 555 C241 554 259 548 275 535
+             L287 684 L300 830
+             C303 849 295 861 278 861
+             C262 861 252 850 250 831
+             L230 690Z"
+          fill="url(#bda-person-fill)"
+        />
+
+        {/* Soft rim light around the outer contour */}
+        <path
+          d="M185 108 C183 76 198 49 220 48
+             M142 222 C131 247 128 282 123 311
+             M298 222 C309 247 312 282 317 311
+             M141 830 C137 849 146 860 162 861
+             M299 830 C303 849 294 860 278 861"
           fill="none"
-          stroke="url(#bda-edge-light)"
-          strokeWidth="5"
-          opacity=".7"
+          stroke="url(#bda-person-rim)"
+          strokeWidth="4"
+          opacity=".72"
         />
       </svg>
     </div>
