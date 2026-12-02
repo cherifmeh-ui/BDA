@@ -19,6 +19,7 @@ export const BODY = '#020304';
 const VIEW = {x: -110, y: -165, w: 220, h: 172};
 
 const poseValues = (pose: number) => {
+  const p = clamp01(pose);
   return {
     head: lerp(-119, -124, p),
     torsoY: lerp(-108, -110, p),
